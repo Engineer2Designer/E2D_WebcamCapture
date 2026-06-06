@@ -68,10 +68,12 @@ java -Djava.library.path=/usr/lib/jni -jar /usr/share/java/ij.jar
     cp C:\path\to\opencv\build\java\opencv_java4xx.dll .\opencv.dll #將 opencv_java4xx.dll 複製到當前目錄，方便後續啟動使用
     ```
 ### 第三步：手動編譯你的 ImageJ 插件
-現在我們要用 JDK 17 將新代碼編譯成 .class 字節碼。編譯時需要載入 ImageJ 的核心 ij.jar 以及剛才複製過來的 opencv.jar：
+將新代碼編譯成 .class 字節碼。編譯時需要載入 ImageJ 的核心 ij.jar 以及剛才複製過來的 opencv.jar：
+--release 8 是為了確保編譯出來的 .class 文件能在 Java 8 環境下運行，因為 ImageJ 目前仍然基於 Java 8 開發。
+
     ```cmd
     cd C:\path\to\your\ImageJ\plugins\E2D_webcam_plugin #切換到你的插件目錄
-    javac -cp ".;..\..\ij.jar;.\opencv.jar" E2D_webcam_plugin.java
+    javac.exe --release 8 -cp ".;..\..\ij.jar;.\opencv.jar" E2D_webcam_plugin.java
     ```
 編譯完成後，你會在目錄下看到嶄新的 E2D_webcam_plugin.class 檔案。
 
